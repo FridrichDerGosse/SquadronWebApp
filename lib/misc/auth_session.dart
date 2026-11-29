@@ -1,19 +1,27 @@
-class AuthSession
+import 'package:material_ui/material_ui.dart';
+
+class _AuthSession extends ChangeNotifier
 {
-  static String? token;
-  static String? username;
+  String? token;
+  String? username;
 
-  static bool get isLoggedIn => token != null && token!.isNotEmpty;
+  bool get isLoggedIn => token != null && token!.isNotEmpty;
 
-  static void setToken(String newToken) {
+  void setToken(String newToken) {
     token = newToken;
+    notifyListeners();
   }
 
-  static void setUsername(String newUsername) {
+  void setUsername(String newUsername) {
     username = newUsername;
+    notifyListeners();
   }
 
-  static void clear() {
+  void clear() {
     token = null;
+    notifyListeners();
   }
 }
+
+
+final AuthSession = _AuthSession();

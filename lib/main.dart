@@ -141,98 +141,112 @@ class _SidebarShellState extends State<SidebarShell> {
     final themeLabel = widget.isDark ? "Light Mode" : "Dark Mode";
     final isLocked = activeFrame.requiresAuth && !AuthSession.isLoggedIn;
 
-    return Scaffold(
-      body: Row(
-        children: [
-          NavigationRail(
-            extended: _isExpanded,
-            selectedIndex: _selectedIndex,
-            backgroundColor: colorScheme.surfaceContainerLow,
-            onDestinationSelected: (index) {
-              setState(() {
-                _selectedIndex = index;
-              });
-            },
-            leading: Column(
-              children: [
-                const SizedBox(height: 12),
-                IconButton(
-                  tooltip: _isExpanded ? 'Collapse sidebar' : 'Expand sidebar',
-                  icon: Icon(_isExpanded ? Icons.menu_open : Icons.menu),
-                  onPressed: () {
-                    setState(() {
-                      _isExpanded = !_isExpanded;
-                    });
-                  },
+    return ListenableBuilder(
+      listenable: AuthSession,
+      builder: (context, _)
+      { 
+        return Scaffold(
+          body: Row(
+            children: [
+              NavigationRail(
+                extended: _isExpanded,
+                selectedIndex: _selectedIndex,
+                backgroundColor: colorScheme.surfaceContainerLow,
+                onDestinationSelected: (index) {
+                  setState(() {
+                    _selectedIndex = index;
+                  });
+                },
+                leading: Column(
+                  children: [
+                    const SizedBox(height: 12),
+                    IconButton(
+                      tooltip: _isExpanded ? 'Collapse sidebar' : 'Expand sidebar',
+                      icon: Icon(_isExpanded ? Icons.menu_open : Icons.menu),
+                      onPressed: () {
+                        setState(() {
+                          _isExpanded = !_isExpanded;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    _isExpanded
+                        ? TextButton.icon(
+                            onPressed: _openSquadronLink,
+                            icon: const Icon(Icons.open_in_new, size: 18),
+                            label: const Text('Squadron'),
+                          )
+                        : IconButton(
+                            tooltip: 'Squadron (GitHub)',
+                            onPressed: _openSquadronLink,
+                            icon: const Icon(Icons.code),
+                          ),
+                    const SizedBox(height: 8),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                _isExpanded
-                    ? TextButton.icon(
-                        onPressed: _openSquadronLink,
-                        icon: const Icon(Icons.open_in_new, size: 18),
-                        label: const Text('Squadron'),
-                      )
-                    : IconButton(
-                        tooltip: 'Squadron (GitHub)',
-                        onPressed: _openSquadronLink,
-                        icon: const Icon(Icons.code),
+                destinations: [
+                  for (final frame in _frames)
+                    NavigationRailDestination(
+                      icon: Icon(frame.icon),
+                      selectedIcon: Icon(frame.selectedIcon),
+                      label: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(child: Text(frame.title, overflow: TextOverflow.ellipsis)),
+                          if (frame.requiresAuth && !AuthSession.isLoggedIn) ...[
+                            const SizedBox(width: 6),
+                            const Icon(Icons.lock_outline, size: 16),
+                          ],
+                        ],
                       ),
-                const SizedBox(height: 8),
-              ],
-            ),
-            destinations: [
-              for (final frame in _frames)
-                NavigationRailDestination(
-                  icon: Icon(frame.icon),
-                  selectedIcon: Icon(frame.selectedIcon),
-                  label: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(child: Text(frame.title, overflow: TextOverflow.ellipsis)),
-                      if (frame.requiresAuth && !AuthSession.isLoggedIn) ...[
-                        const SizedBox(width: 6),
-                        const Icon(Icons.lock_outline, size: 16),
-                      ],
-                    ],
-                  ),
-                ),
-            ],
-            trailing: Expanded(
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: _isExpanded
-                    ? TextButton.icon(
-                      onPressed: widget.onToggleTheme,
-                      icon: Icon(themeIcon, size: 18),
-                      label: Text(themeLabel),
-                    )
-                    : IconButton(
-                      tooltip: themeLabel,
-                      onPressed: widget.onToggleTheme,
-                      icon: Icon(themeIcon)
-                    )
+                    ),
+                ],
+                trailing: Expanded(
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: _isExpanded
+                        ? TextButton.icon(
+                          onPressed: widget.onToggleTheme,
+                          icon: Icon(themeIcon, size: 18),
+                          label: Text(themeLabel),
+                        )
+                        : IconButton(
+                          tooltip: themeLabel,
+                          onPressed: widget.onToggleTheme,
+                          icon: Icon(themeIcon)
+                        )
+                      )
                   )
-              )
-            ),
-          ),
-          const VerticalDivider(width: 1, thickness: 1),
-          Expanded(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1140),
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: isLocked
-                    ? LoginPage()
-                    : activeFrame.page,
                 ),
               ),
-            ),
-          )
-        ],
-      ),
+              const VerticalDivider(width: 1, thickness: 1),
+              Expanded(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1140),
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: ListenableBuilder(
+                        listenable: AuthSession,
+                        builder: (context, _)
+                        {
+                          final isLocked = activeFrame.requiresAuth && !AuthSession.isLoggedIn;
+
+                          return isLocked
+                            ? LoginPage()
+                            : activeFrame.page;
+                        },
+                      )
+                    ),
+                  ),
+                ),
+              )
+            ],
+          ),
+        );
+      }
     );
   }
 }

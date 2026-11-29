@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:squadron_web_app/http_helper.dart';
+
 import 'package:squadron_web_app/misc/constants.dart';
+import 'package:squadron_web_app/http_helper.dart';
+import 'status_display.dart';
+
 
 class ServerStatusPage extends StatefulWidget
 {
@@ -34,27 +37,49 @@ class _ServerStatusPage extends State<ServerStatusPage>
         }
 
         final data = snapshot.data!;
-        final stateText = data['status'] as int? ?? 6;
+        final serverStatus = data['status'] as int? ?? 6;
         final baseStyle = Theme.of(context).textTheme.headlineMedium ?? const TextStyle();
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text.rich(
-              TextSpan(
-                style: baseStyle.copyWith(fontSize: 64),
+        return LayoutBuilder(
+          builder: (context, constraints)
+          {
+            final availableWidth = constraints.maxWidth;
+            final availableHeight = constraints.maxHeight;
+
+            final scaleFactor = availableWidth / 800;
+
+            return Padding(
+              padding: EdgeInsets.all(12 * scaleFactor),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const TextSpan(text: 'Server Status:'),
-                  TextSpan(
-                    text: ' $stateText - ${statusLabel(stateText)}',
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Server status",
+                        style: TextStyle(
+                          fontSize: 48 * scaleFactor,
+                          height: 1.05,
+                        ),
+                      ),
+                      StatusDisplay(status: serverStatus, size: 64 * scaleFactor)
+                    ]
+                  ),
+                  SizedBox(height: 2 * scaleFactor), // gap
+                  Text(  // status text
+                    statusLabel(serverStatus),
                     style: TextStyle(
-                      color: statusColors(stateText),
+                      color: statusColors(serverStatus),
+                      fontSize: 16 * scaleFactor,
+                      height: 1.1,
                     ),
                   ),
                 ],
-              ),
-            ),
-          ],
+              )
+            );
+          }
         );
       },
     );

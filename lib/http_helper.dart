@@ -47,6 +47,28 @@ Future<bool> loginUser(String username, String password) async
   }
 
   AuthSession.setToken(token);
+  AuthSession.setUsername(username);
+  return true;
+}
+
+
+Future<bool> setStatus(int status) async
+{
+  final headers = <String, String>{
+    'Content-Type': 'application/json',
+    if (AuthSession.token != null) 'Authorization': 'Bearer ${AuthSession.token}',
+  };
+
+  final response = await http.post(
+    Uri.parse("$_baseUri/status"),
+    body: jsonEncode({"status": status}),
+    headers: headers,
+  );
+
+  if (response.statusCode != 200)
+  {
+    return false;
+  }
   return true;
 }
 

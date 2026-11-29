@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:squadron_web_app/misc/constants.dart';
+import 'status_display.dart';
 
 
 class StatusWidget extends StatelessWidget
@@ -43,30 +44,7 @@ class StatusWidget extends StatelessWidget
                             height: 1.05,
                           ),
                         ),
-                        SizedBox(
-                          width: 32 * scaleFactor,
-                          child: AspectRatio(
-                            aspectRatio: 1,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: statusColors(status).withValues(alpha: 0.3),
-                                borderRadius: BorderRadius.circular(8 * scaleFactor),
-                                border: Border.all(
-                                  color: statusColors(status).withValues(alpha: 0.6),
-                                  width: 1,
-                                ),
-                              ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                '$status',
-                                style: TextStyle(
-                                  fontSize: 16 * scaleFactor,
-                                ),
-                                textAlign: TextAlign.center
-                              ),
-                            )
-                          )
-                        )
+                        StatusDisplay(status: status, size: 32 * scaleFactor)
                       ]
                     ),
                     SizedBox(height: 2 * scaleFactor), // gap

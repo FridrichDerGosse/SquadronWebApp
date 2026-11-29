@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:squadron_web_app/http_helper.dart';
 import 'package:squadron_web_app/misc/constants.dart';
 
-
 class ServerStatusPage extends StatefulWidget
 {
   const ServerStatusPage({super.key});

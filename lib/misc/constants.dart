@@ -19,7 +19,7 @@ String statusLabel(int? code) {
 
 Color statusColors(int? code) {
   return switch (code) {
-    1 => Colors.grey,
+    1 => Colors.blue,
     2 => Colors.cyan,
     3 => Colors.grey,
     4 => Colors.green,

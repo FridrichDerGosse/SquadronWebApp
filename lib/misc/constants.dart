@@ -47,3 +47,21 @@ int nextStatus(int? code)
     _ => 6,
   };
 }
+
+// codes salzburg:
+// 00 -> auf wache
+// 01 -> angenommen
+// 02 -> auf anfahrt
+// 03 -> am einsatzort
+// 04 -> zum zielort
+// 05 -> am zielort
+// 06 -> einsatz abgeschlossen / einsatzbereich
+// 07 -> frei funk
+
+// 08-10 -> position
+
+// 19 -> pause
+// 33 -> einsatzort eingetroffen bei pat
+
+// 88 -> ausser betrie
+// 80 -> dienstfahrt

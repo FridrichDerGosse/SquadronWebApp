@@ -225,7 +225,7 @@ class _SidebarShellState extends State<SidebarShell> {
               Expanded(
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1140),
+                    constraints: const BoxConstraints(minWidth: 140),
                     child: Padding(
                       padding: const EdgeInsets.all(32),
                       child: ListenableBuilder(

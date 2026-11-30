@@ -48,36 +48,45 @@ class _ServerStatusPage extends State<ServerStatusPage>
 
             final scaleFactor = availableWidth / 800;
 
-            return Padding(
-              padding: EdgeInsets.all(12 * scaleFactor),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Server status",
-                        style: TextStyle(
-                          fontSize: 48 * scaleFactor,
-                          height: 1.05,
-                        ),
-                      ),
-                      StatusDisplay(status: serverStatus, size: 64 * scaleFactor)
-                    ]
-                  ),
-                  SizedBox(height: 2 * scaleFactor), // gap
-                  Text(  // status text
-                    statusLabel(serverStatus),
-                    style: TextStyle(
-                      color: statusColors(serverStatus),
-                      fontSize: 16 * scaleFactor,
-                      height: 1.1,
+            return Column(
+              children: [
+                Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16 * scaleFactor),
                     ),
-                  ),
-                ],
-              )
+                    child: Padding(
+                    padding: EdgeInsets.all(12 * scaleFactor),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "Server status",
+                              style: TextStyle(
+                                fontSize: 48 * scaleFactor,
+                                height: 1.05,
+                              ),
+                            ),
+                            StatusDisplay(status: serverStatus, size: 64 * scaleFactor)
+                          ]
+                        ),
+                        SizedBox(height: 2 * scaleFactor), // gap
+                        Text(  // status text
+                          statusLabel(serverStatus),
+                          style: TextStyle(
+                            color: statusColors(serverStatus),
+                            fontSize: 16 * scaleFactor,
+                            height: 1.1,
+                          ),
+                        ),
+                      ],
+                    )
+                  )
+                )
+              ]
             );
           }
         );

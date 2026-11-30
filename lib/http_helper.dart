@@ -100,7 +100,6 @@ Stream<Map<String, dynamic>> _streamSseEvents(
 }) async*
 {
   final client = http.Client();
-  debugPrint("trying to start SSE");
 
   try {
     final request = http.Request('GET', uri);
@@ -113,8 +112,6 @@ Stream<Map<String, dynamic>> _streamSseEvents(
       throw Exception('SSE connection failed (${response.statusCode})');
     }
 
-    debugPrint("starting SSE");
-
     final lines = response.stream
         .transform(utf8.decoder)
         .transform(const LineSplitter());
@@ -123,11 +120,9 @@ Stream<Map<String, dynamic>> _streamSseEvents(
       final trimmed = line.trim();
       if (trimmed.isEmpty) continue;
 
-      debugPrint("event line: $trimmed");
       final decoded = jsonDecode(trimmed);
       if (decoded is Map) {
         final eventMap = Map<String, dynamic>.from(decoded);
-        debugPrint("yield: ${eventMap['event']}");
         yield eventMap;
       }
     }

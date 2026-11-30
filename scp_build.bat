@@ -1,1 +1,0 @@
-scp -r build/web/* root@server.iloveyouamina.xyz:/home/apps/squadronWebApp/build

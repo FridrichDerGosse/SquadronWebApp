@@ -36,6 +36,7 @@ Future<bool> loginUser(String username, String password) async
 
   if (response.statusCode != 200)
   {
+    AuthSession.clear();
     return false;
   }
 
@@ -49,6 +50,35 @@ Future<bool> loginUser(String username, String password) async
   AuthSession.setToken(token);
   AuthSession.setUsername(username);
   return true;
+}
+
+
+Future<int> registerUser(String username, String password) async
+{
+  final response = await http.post(
+    Uri.parse('$_baseUri/register'),
+    body: {
+      'username': username,
+      'password': password,
+    },
+  );
+
+  if (response.statusCode != 200)
+  {
+    AuthSession.clear();
+
+    if (response.statusCode == 400)
+    {
+      return -2; // unhashable password
+    }
+    if (response.statusCode == 409)
+    {
+      return -3; // user already exists
+    }
+    return -1;
+  }
+
+  return 1;
 }
 
 
@@ -67,6 +97,11 @@ Future<bool> setStatus(int status) async
 
   if (response.statusCode != 200)
   {
+    if (response.statusCode == 401)
+    {
+      AuthSession.clear();
+    }
+
     return false;
   }
   return true;
@@ -86,6 +121,11 @@ Future getStatus() async
   );
 
   if (response.statusCode != 200) {
+    if (response.statusCode == 401)
+    {
+      AuthSession.clear();
+    }
+
     throw Exception('Request failed with status ${response.statusCode}');
   }
 
@@ -109,6 +149,11 @@ Stream<Map<String, dynamic>> _streamSseEvents(
 
     final response = await client.send(request);
     if (response.statusCode != 200) {
+      if (response.statusCode == 401)
+      {
+        AuthSession.clear();
+      }
+
       throw Exception('SSE connection failed (${response.statusCode})');
     }
 
@@ -123,7 +168,18 @@ Stream<Map<String, dynamic>> _streamSseEvents(
       final decoded = jsonDecode(trimmed);
       if (decoded is Map) {
         final eventMap = Map<String, dynamic>.from(decoded);
-        yield eventMap;
+
+        // filter protocol messages
+        final eventType = eventMap['event'] as String? ?? 'message';
+        switch (eventType)
+        {
+          case 'keepalive':
+            break;
+
+          // forward everything else to UI
+          default:
+            yield eventMap;
+        }
       }
     }
   } finally {

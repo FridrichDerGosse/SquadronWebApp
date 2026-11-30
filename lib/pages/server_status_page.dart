@@ -56,12 +56,12 @@ class _ServerStatusPage extends State<ServerStatusPage>
                     ),
                     child: Padding(
                     padding: EdgeInsets.all(12 * scaleFactor),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               "Server status",
@@ -70,18 +70,18 @@ class _ServerStatusPage extends State<ServerStatusPage>
                                 height: 1.05,
                               ),
                             ),
-                            StatusDisplay(status: serverStatus, size: 64 * scaleFactor)
+                            SizedBox(height: 2 * scaleFactor), // gap
+                            Text(  // status text
+                              statusLabel(serverStatus),
+                              style: TextStyle(
+                                color: statusColors(serverStatus),
+                                fontSize: 16 * scaleFactor,
+                                height: 1.1,
+                              ),
+                            ),
                           ]
                         ),
-                        SizedBox(height: 2 * scaleFactor), // gap
-                        Text(  // status text
-                          statusLabel(serverStatus),
-                          style: TextStyle(
-                            color: statusColors(serverStatus),
-                            fontSize: 16 * scaleFactor,
-                            height: 1.1,
-                          ),
-                        ),
+                        StatusDisplay(status: serverStatus, size: 64 * scaleFactor)
                       ],
                     )
                   )

@@ -23,8 +23,6 @@ class StatusWidget extends StatelessWidget
       builder: (context, constraints) 
       {
         final availableWidth = constraints.maxWidth;
-        final availableHeight = constraints.maxHeight;
-
         final scaleFactor = availableWidth / 300;
 
         return Card(

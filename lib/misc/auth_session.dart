@@ -19,6 +19,7 @@ class _AuthSession extends ChangeNotifier
 
   void clear() {
     token = null;
+    username = null;
     notifyListeners();
   }
 }

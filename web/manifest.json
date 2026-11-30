@@ -1,6 +1,6 @@
 {
-    "name": "squadron_web_app",
-    "short_name": "squadron_web_app",
+    "name": "Squadron",
+    "short_name": "Squadron",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
